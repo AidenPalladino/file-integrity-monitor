@@ -4,30 +4,38 @@ A Python script that tells you when files in a folder were added, changed, or de
 
 I built this after reading about how tools like Tripwire and Wazuh catch attackers who edit config files or add user accounts.
 
-## How it works
+## 1. How it works
+
+[`integrity_monitor.py`](integrity_monitor.py) has two options. It only uses Python's built-in `hashlib` and `os`.
 
 - **Option 1** hashes every file in `watched_folder` and saves the results to `baseline.txt`.
 - **Option 2** hashes the files again and compares them to the baseline. Anything new, changed, or missing gets reported.
-
-## Running it
 
 ```
 python integrity_monitor.py
 ```
 
-Type `1` to save a baseline, change some files in `watched_folder`, then run it again and type `2`. It only uses Python's built-in `hashlib` and `os`.
+## 2. Save a baseline
 
-The files in this repo are left in the "after" state from my test, so running option 2 right away shows the three changes below.
+I ran option 1 to save the "known good" hashes of the three files in `watched_folder`: `users.txt`, `config.txt`, and `budget.txt`.
 
-## Test
+![Baseline saved for 3 files](screenshot-baseline.png)
 
-Baseline with no changes:
+## 3. Simulate an attacker
 
-![baseline](screenshot-baseline.png)
+I made three changes an attacker might make:
 
-Then I made three changes an attacker might make: added a `hacker` account with UID 0 to `users.txt`, deleted `budget.txt`, and created `suspicious_file.txt`. All three were caught:
+- Added a `hacker` account with UID 0 (root) to `users.txt`
+- Deleted `budget.txt`
+- Created `suspicious_file.txt`
 
-![after tampering](screenshot-tampered.png)
+## 4. Check again
+
+All three changes were caught: one modified file, one new file, and one deleted file.
+
+![All three changes detected](screenshot-tampered.png)
+
+The files in this repo are left in this "after" state, so running option 2 right away shows the same three changes.
 
 ## Limitations
 
