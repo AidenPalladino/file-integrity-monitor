@@ -1,3 +1,5 @@
+> This project has moved to my [detection-labs](https://github.com/AidenPalladino/detection-labs/tree/main/File-Integrity-Monitor) repo, along with my other detection labs.
+
 # File Integrity Monitor
 
 A Python script that tells you when files in a folder were added, changed, or deleted. It works by saving a SHA-256 hash of every file and comparing against it later.
